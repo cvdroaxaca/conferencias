@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ciclo de Conferencias · CVDR-IPN Oaxaca · 2025</title>
+
+  <!-- SEO / Social -->
+  <meta name="description" content="Landing del Ciclo de Conferencias Otoño 2025 del CVDR-IPN Oaxaca: agenda, ponentes con foto, resúmenes, copys listos para redes, .ics y registro en Zoom. Miércoles 17:00 (CDMX)."/>
+  <meta property="og:title" content="Ciclo de Conferencias · CVDR-IPN Oaxaca · 2025" />
+  <meta property="og:description" content="Agenda completa, ponentes con foto y registro en Zoom. Todos los miércoles a las 17:00 (CDMX)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="img/cover.jpg" />
+  <meta property="og:url" content="https://tusitio.oaxaca/ciclo-conferencias" />
+  <meta name="theme-color" content="#5e0026" />
+
+  <!-- CSS libs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --ipn:#5e0026; --ipn-2:#7a1531; --accent:#f1c40f;
+      --bg:#fbfbfd; --text:#111318; --muted:#6b7280;
+      --glass:rgba(255,255,255,.08); --card:rgba(255,255,255,.9);
+      --radius:1rem
+    }
+    [data-theme="dark"]{
+      --bg:#0b0b10; --text:#e6e6ea; --muted:#9aa0a6;
+      --glass:rgba(255,255,255,.06); --card:rgba(20,20,24,.6)
+    }
+    *{scroll-behavior:smooth}
+    body{
+      background:var(--bg); color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    /* HERO */
+    header.hero{
+      position:relative; overflow:hidden; color:#fff;
+      background: radial-gradient(120% 120% at 0% 0%, var(--ipn) 0%, var(--ipn-2) 35%, #2c0a18 100%);
+      isolation:isolate;
+    }
+    .hero::before, .hero::after{
+      content:""; position:absolute; inset:-20%;
+      background:
+        radial-gradient(50% 50% at 80% 20%, rgba(255,255,255,.25), transparent 60%),
+        radial-gradient(60% 60% at 10% 90%, rgba(255,255,255,.18), transparent 65%);
+      filter: blur(40px);
+      animation: heroFloat 16s ease-in-out infinite alternate;
+      pointer-events:none; z-index:0; opacity:.45;
+    }
+    .hero::after{ animation-duration:22s; animation-delay:-5s; mix-blend-mode:screen; opacity:.35 }
+    @keyframes heroFloat{ 0%{transform:translate3d(0,0,0) scale(1)} 100%{transform:translate3d(-3%,2%,0) scale(1.05)} }
+
+    .top-banner{background:var(--accent); color:#1a1a1a;}
+
+    .event-card{
+      position:relative;
+      border:none; border-radius:var(--radius);
+      box-shadow:0 8px 24px rgba(0,0,0,.06);
+      background:var(--card); backdrop-filter: blur(6px);
+      transform-style:preserve-3d; transition: transform .25s ease, box-shadow .25s ease, background .25s ease, filter .25s ease, opacity .25s ease;
+    }
+    .event-card:hover{ transform: translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,.12); }
+    .event-card .avatar{width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #eee;}
+
+    /* ESTADO: pasado / hoy / próximo */
+    .event-card.event-past{ filter: grayscale(0.9); opacity: .55; }
+    .event-card.event-today{ outline:2px solid #22c55e33; box-shadow:0 0 0 4px #22c55e22 inset; }
+    .badge-estado{ font-weight:600 }
+    .badge-past{ background:#e5e7eb; color:#374151; }
+    .badge-today{ background:#dcfce7; color:#166534; }
+    .badge-upcoming{ background:#eef2ff; color:#1e40af; }
+
+    .badge-date{background:#eef2ff; color:#1e40af;}
+    .badge-topic{background:#ecfeff; color:#0e7490;}
+    [data-theme="dark"] .badge-date{ background:#1d2a52; color:#cfe0ff }
+    [data-theme="dark"] .badge-topic{ background:#083a46; color:#bff6ff }
+
+    .filters .form-control, .filters .form-select{border-radius:.75rem;}
+    .link-muted{color:var(--muted); text-decoration:none}
+    .link-muted:hover{color:#111}
+
+    footer{background:#111; color:#ddd;}
+    .logo-ipn{height:42px; opacity:.9;}
+    .sticky-cta{position:sticky; top:1rem;}
+
+    /* Barra flotante */
+    .floating-bar{
+      position:fixed; left:0; right:0; bottom:-100%;
+      background:#161616cc; backdrop-filter: blur(6px);
+      color:#fff; padding:.75rem 0; box-shadow:0 -8px 24px rgba(0,0,0,.2); z-index:1040;
+      transition: bottom .4s ease;
+    }
+    .floating-bar.show{ bottom:0 }
+
+    .hl{ background: linear-gradient(transparent 60%, #fff176 60%); padding:0 .12em; border-radius:.15em; }
+    [data-theme="dark"] .hl{ background: linear-gradient(transparent 60%, #ffd54a66 60%); }
+
+    /* Color por categoría */
+    :root{
+      --cat-salud:#d32f2f; --cat-economia:#0d9488; --cat-sustentabilidad:#2e7d32; --cat-edtech:#7c3aed;
+      --cat-cultura:#f59e0b; --cat-forestal:#166534; --cat-antropologia:#9333ea; --cat-biocultural:#1d4ed8; --cat-urbanismo:#db2777;
+    }
+    .event-card[data-cat]::before{
+      content:""; position:absolute; left:0; right:0; top:0; height:6px;
+      border-top-left-radius:var(--radius); border-top-right-radius:var(--radius);
+    }
+    .event-card[data-cat="salud"]::before{background:var(--cat-salud);}
+    .event-card[data-cat="economia"]::before{background:var(--cat-economia);}
+    .event-card[data-cat="sustentabilidad"]::before{background:var(--cat-sustentabilidad);}
+    .event-card[data-cat="edtech"]::before{background:var(--cat-edtech);}
+    .event-card[data-cat="cultura"]::before{background:var(--cat-cultura);}
+    .event-card[data-cat="forestal"]::before{background:var(--cat-forestal);}
+    .event-card[data-cat="antropologia"]::before{background:var(--cat-antropologia);}
+    .event-card[data-cat="biocultural"]::before{background:var(--cat-biocultural);}
+    .event-card[data-cat="urbanismo"]::before{background:var(--cat-urbanismo);}
+  </style>
+</head>
+<body>
+  <!-- Banner superior -->
+  <div class="top-banner py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small">
+      <div class="fw-semibold"><i class="bi bi-megaphone"></i> Ciclo de Conferencias 2025 · CVDR-IPN Oaxaca</div>
+      <div>Todos los <strong>miércoles · 17:00 (CDMX)</strong> · Modalidad híbrida</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero py-5">
+    <button id="toggleTheme" class="theme-toggle btn btn-sm" style="position:absolute; right:1rem; top:1rem; background:var(--glass); border:1px solid #ffffff2a; color:#fff; border-radius:999px;">
+      <i class="bi bi-moon-stars"></i> <span class="d-none d-sm-inline">Tema</span>
+    </button>
+    <div class="container position-relative" style="z-index:1">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h1 class="display-5 fw-bold mb-3">Ciclo de Conferencias · Otoño 2025</h1>
+          <p class="lead mb-4">Serie académica semanal con especialistas invitados. Sede: CVDR-IPN Oaxaca · Modalidad híbrida (presencial/virtual).</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="#programa" class="btn btn-light btn-lg"><i class="bi bi-calendar3"></i> Ver Programa</a>
+            <a id="btnDescargarICS" class="btn btn-outline-light btn-lg" href="#"><i class="bi bi-download"></i> Calendario (.ics)</a>
+            <a id="btnZoomTop" class="btn btn-warning btn-lg" target="_blank" rel="noopener"><i class="bi bi-camera-video"></i> Registrarme en Zoom</a>
+          </div>
+          <ul class="mt-4 text-white-75 small mb-0">
+            <li><i class="bi bi-award"></i> Constancia de participación</li>
+            <li><i class="bi bi-people"></i> Cupo limitado</li>
+            <li><i class="bi bi-broadcast"></i> Transmisión en vivo</li>
+          </ul>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="sticky-cta">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h5 class="fw-bold mb-2"><i class="bi bi-stopwatch"></i> Falta para la próxima sesión</h5>
+                <div id="contador" class="display-6 fw-bold">—</div>
+                <p class="mb-3 small text-muted" id="proxInfo">Miércoles 17:00 · CDMX</p>
+                <div class="d-grid gap-2">
+                  <a id="btnZoomSide" class="btn btn-primary" style="background:var(--ipn); border-color:var(--ipn)" target="_blank" rel="noopener"><i class="bi bi-camera-video"></i> Registrarme</a>
+                  <div class="btn-group">
+                    <button id="btnCompartir" class="btn btn-outline-secondary"><i class="bi bi-share"></i> Compartir</button>
+                    <button class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                    <ul class="dropdown-menu dropdown-menu-end" id="shareMenu"></ul>
+                  </div>
+                </div>
+                <small class="d-block mt-2 text-muted">Atajos: <kbd>/</kbd> buscar, <kbd>G</kbd> programa, <kbd>Z</kbd> Zoom</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filtros -->
+  <section class="py-4 bg-white border-bottom">
+    <div class="container">
+      <div class="row g-3 align-items-end filters">
+        <div class="col-md-6 col-lg-4">
+          <label class="form-label">Buscar por tema o ponente</label>
+          <input id="search" type="search" class="form-control" placeholder="Escribe un nombre o palabra clave…">
+        </div>
+        <div class="col-md-3 col-lg-2">
+          <label class="form-label">Mes</label>
+          <select id="month" class="form-select">
+            <option value="">Todos</option>
+            <option value="09">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
+          </select>
+        </div>
+        <div class="col-md-3 col-lg-2">
+          <label class="form-label">Orden</label>
+          <select id="sort" class="form-select">
+            <option value="asc">Fecha (ascendente)</option>
+            <option value="desc">Fecha (descendente)</option>
+            <option value="name">Ponente (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programa -->
+  <main id="programa" class="container py-5">
+    <div id="grid" class="row g-4"></div>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-wrap gap-3 align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <img class="logo-ipn" src="logocvdr.jpg" alt="IPN">
+        <div>
+          <div class="fw-semibold">Centro de Vinculación y Desarrollo Regional · Oaxaca</div>
+          <div class="small text-secondary">Instituto Politécnico Nacional</div>
+        </div>
+      </div>
+      <div class="small text-secondary">© 2025 CVDR-IPN Oaxaca · Departamento de Informática y Telecomunicaciones</div>
+    </div>
+  </footer>
+
+  <!-- Barra flotante -->
+  <div class="floating-bar d-none d-md-block" id="barFloat">
+    <div class="container d-flex align-items-center justify-content-between gap-3">
+      <div class="small"><i class="bi bi-calendar-week"></i> Miércoles 17:00 (CDMX) · <span id="labelProxima"></span></div>
+      <div class="d-flex gap-2">
+        <a id="ctaFloatIcs" class="btn btn-outline-light" href="#"><i class="bi bi-calendar-plus"></i> Agregar .ics</a>
+        <a id="ctaFloatZoom" class="btn btn-warning" target="_blank" rel="noopener"><i class="bi bi-camera-video"></i> Registrarme</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Detalle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-3 text-center">
+              <img id="modalPhoto" src="" alt="Ponente" style="max-width:120px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.1)"/>
+              <div class="mt-2"><a id="modalProfile" class="link-muted" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Perfil</a></div>
+            </div>
+            <div class="col-md-9">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span id="modalDate" class="badge badge-date"></span>
+                <span id="modalTopicBadge" class="badge badge-topic">Conferencia</span>
+                <span id="modalEstado" class="badge badge-estado"></span>
+              </div>
+              <h3 id="modalTalk" class="h4"></h3>
+              <p class="mb-1"><strong>Ponente:</strong> <span id="modalSpeaker"></span></p>
+              <p id="modalBio" class="text-muted small"></p>
+              <hr />
+              <h6 class="fw-bold">Resumen</h6>
+              <p id="modalAbstract" class="mb-3"></p>
+
+              <!-- COPYS: visibles (sin botón de copiar) -->
+              <h6 class="fw-bold">Copy para redes</h6>
+              <pre id="modalCopy" class="form-control bg-light" style="white-space:pre-wrap; font-family: inherit; min-height: 8rem;"></pre>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a id="modalAddToCalendar" class="btn btn-outline-primary" href="#"><i class="bi bi-calendar-plus"></i> Agregar .ics</a>
+          <a id="modalZoom" class="btn btn-primary" target="_blank" rel="noopener" style="background:var(--ipn); border-color:var(--ipn)"><i class="bi bi-camera-video"></i> Registrarme</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Compartir -->
+  <div class="modal fade" id="modalShare" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-share"></i> Compartir</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-grid gap-2" id="shareButtons"></div>
+          <div class="input-group mt-3">
+            <input id="shareLink" class="form-control" readonly>
+            <button class="btn btn-outline-secondary" id="btnCopy"><i class="bi bi-clipboard"></i> Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+    <div id="toastInfo" class="toast align-items-center text-bg-dark border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"><i class="bi bi-check2-circle"></i> Listo.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS libs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- App JS -->
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    /* ================= Config ================= */
+    const HORA_LOCAL = {hour:17, minute:0};
+    const now = new Date();
+
+    // Datos del programa + COPYS (incluye el copy solicitado para 2025-10-29)
+    const PROGRAMA = [
+      {
+        date:"2025-10-22",
+        speaker:"Zeltzin Maya Díaz",
+        talk:"Regulación de medicamentos huérfanos biocomparables: retos y oportunidades en México",
+        zoom:"https://cutt.ly/Nr1A5vGB",
+        photo:"zeltzin_maya.jpg",
+        profile:"#",
+        bio:"Especialista regulatoria en biotecnológicos.",
+        abstract:"Los biocomparables ofrecen una vía para mejorar el acceso a terapias de alto costo en enfermedades raras, pero su evaluación regulatoria enfrenta desafíos.",
+        keywords:["biocomparables","medicamentos huérfanos","enfermedades raras"],
+        cat:"salud",
+        copy:``
+      },
+      {
+        date:"2025-10-29",
+        speaker:"Nicole Fuentealba",
+        talk:"25 años de cambios en la vida cotidiana: México y Chile (1975–2000)",
+        zoom:"https://cutt.ly/MrMBwfCg",
+        photo:"nicole.png",
+        profile:"#",
+        bio:"Economista comparada, políticas sociales en AL.",
+        abstract:"Comparativo México–Chile (1975–2000) con foco en previsión social, empleo y gasto social.",
+        keywords:["Previsión Social","AFP","AFORES"],
+        cat:"cultura",
+        copy:`📖🌎 25 años de cambios en la vida cotidiana: México y Chile (1975–2000)
+
+Una conferencia para explorar, desde una mirada comparativa, cómo transformaciones políticas, sociales y económicas marcaron la vida cotidiana en México y Chile entre 1975 y 2000.
+
+📣 El Centro de Vinculación del IPN te invita a este espacio de reflexión histórica.
+
+📅 Miércoles 29 de octubre de 2025
+
+⏰ 17:00 h
+
+🌐 Zoom & Facebook Live
+
+🔗 Regístrate en: https://cutt.ly/MrMBwfCg
+
+🎟 Evento gratuito
+
+📜 Constancia de participación emitida por el Centro de Vinculación del IPN
+
+✨ ¡Conéctate y descubre cómo los cambios estructurales se reflejaron en la vida cotidiana de México y Chile!`
+      },
+      {
+        date:"2025-11-05",
+        speaker:"Irlanda Valdez",
+        talk:"Startups como catalizadoras de la transición hacia la economía circular",
+        zoom:"https://cutt.ly/cr3jPvkj",
+        photo:"irlanda.jpeg",
+        profile:"#",
+        bio:"Emprendedora de impacto y consultora en economía circular.",
+        abstract:"Las startups son actores clave para acelerar la adopción de modelos circulares.",
+        keywords:["economía circular","startups"],
+        cat:"sustentabilidad",
+        copy:`🚀🌿 Startups como catalizadoras de la transición hacia la economía circular
+Una charla para conocer cómo las startups están impulsando la transformación hacia modelos de producción y consumo más sostenibles, fomentando la innovación verde y la economía circular.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de reflexión e intercambio sobre emprendimiento y sostenibilidad.
+📅 Miércoles 5 de noviembre de 2025
+⏰ 17:00 horas
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/cr3jPvkj
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y descubre cómo las startups están transformando el futuro hacia una economía más circular y responsable!`
+      },
+      {
+        date:"2025-11-12",
+        speaker:"Claudia Paulina Alvarez Ramírez",
+        talk:"El inglés y la inteligencia artificial: una nueva forma de aprender",
+        zoom:"https://cutt.ly/yr3jUXHm",
+        photo:"claudia.jpeg",
+        profile:"#",
+        bio:"Lingüista aplicada y diseñadora instruccional.",
+        abstract:"Panorama de IA educativa para la enseñanza del inglés.",
+        keywords:["EdTech","IA","inglés"],
+        cat:"edtech",
+        copy:`🧠🇬🇧 El inglés y la inteligencia artificial: una nueva forma de aprender
+Una charla para explorar cómo la inteligencia artificial está revolucionando la enseñanza y el aprendizaje del inglés, con herramientas innovadoras que facilitan la práctica, la comprensión y la comunicación en un mundo digital.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de divulgación tecnológica y educativa.
+📅 Miércoles 12 de noviembre de 2025
+⏰ 17:00 horas
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/yr3jUXHm
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y descubre cómo la inteligencia artificial puede transformar la forma en que aprendemos idiomas!`
+      },
+      {
+        date:"2025-11-19",
+        speaker:"Karla Bastida García",
+        talk:"La experiencia del turismo literario en México",
+        zoom:"https://cutt.ly/8r3jShxj",
+        photo:"karla.jpeg",
+        profile:"#",
+        bio:"Gestora cultural especializada en turismo literario.",
+        abstract:"El turismo literario conecta lugares, autores y lectores.",
+        keywords:["turismo literario"],
+        cat:"cultura",
+        copy:`📚🇲🇽 La experiencia del turismo literario en México
+Una charla para descubrir cómo la literatura se convierte en una ruta de viaje, conectando paisajes, autores y lectores a través del turismo cultural y narrativo en distintas regiones de México.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de diálogo entre la literatura, la identidad y el territorio.
+📅 Miércoles 19 de noviembre de 2025
+⏰ 17:00 horas
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/8r3jShxj
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y recorre México a través de sus letras, paisajes y voces literarias!`
+      },
+      {
+        date:"2025-11-26",
+        speaker:"Xuxan Alyn Rosas Ramos",
+        talk:"Métodos no destructivos para evaluar la calidad de la madera en árboles en pie",
+        zoom:"https://cutt.ly/ur3jLzRA",
+        photo:"xuxan.jpeg",
+        profile:"#",
+        bio:"Ing. forestal; evaluación no destructiva de madera.",
+        abstract:"Métodos acústicos y ensayos NDT para estimar propiedades de la madera sin tala.",
+        keywords:["NDT","madera"],
+        cat:"forestal",
+        copy:`🌳🔬 Métodos no destructivos para evaluar la calidad de la madera en árboles en pie
+Una charla para conocer las técnicas modernas que permiten analizar la calidad de la madera sin dañar los árboles, contribuyendo a la gestión forestal sostenible y a la conservación de los recursos naturales.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de divulgación científica y ambiental.
+📅 Miércoles 26 de noviembre de 2025
+⏰ 17:00 horas
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/ur3jLzRA
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y descubre cómo la ciencia contribuye a proteger nuestros bosques mediante métodos innovadores y sostenibles!`
+      },
+      {
+        date:"2025-12-03",
+        speaker:"Paulina de la Torre Vidal",
+        talk:"Lo personal también es conocimiento: subjetividad y autoetnografía en la antropología",
+        zoom:"https://cutt.ly/vr3Z34X3",
+        photo:"paulina.png",
+        profile:"#",
+        bio:"Antropóloga; metodologías autoetnográficas.",
+        abstract:"Aportes y límites de la autoetnografía para comprender procesos sociales.",
+        keywords:["autoetnografía","subjetividad"],
+        cat:"antropologia",
+        copy:`🧠📖 Lo personal también es conocimiento: subjetividad y autoetnografía en la antropología
+Una charla para reflexionar sobre cómo la experiencia personal, la memoria y la subjetividad se convierten en herramientas de análisis dentro de la investigación antropológica, dando voz a las vivencias como forma legítima de conocimiento.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de diálogo académico y reflexión humanista.
+📅 Miércoles 3 de diciembre de 2025
+⏰ 17:00 horas
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/vr3Z34X3
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y descubre cómo lo personal y lo emocional pueden transformar la forma de hacer y entender la antropología!`
+      },
+      {
+        date:"2025-12-10",
+        speaker:"Jesús Alexander Millán-Cen",
+        talk:"Saberes locales: Memorias que caminan en las huellas del bosque",
+        zoom:"https://cutt.ly/sr3jXbEr",
+        photo:"jesus.jpeg",
+        profile:"#",
+        bio:"Investigador en conocimientos bioculturales.",
+        abstract:"Resiliencia del patrimonio biocultural y transmisión de saberes locales.",
+        keywords:["saberes locales","biocultural"],
+        cat:"biocultural",
+        copy:`🌿👣 Saberes locales: Memorias que caminan en las huellas del bosque
+Una charla para reconocer la riqueza de los saberes comunitarios que se transmiten a través de la memoria, la experiencia y la relación con el bosque, como parte fundamental del patrimonio biocultural y la sostenibilidad territorial.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de encuentro entre la ciencia, la cultura y la comunidad.
+📅 Miércoles 10 de diciembre de 2025
+⏰ 17:00 horas
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/sr3jXbEr
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y descubre cómo los saberes locales mantienen viva la memoria del bosque y su vínculo con la vida comunitaria!`
+      },
+      {
+        date:"2025-12-17",
+        speaker:"José Manuel Arroyo Moreno",
+        talk:"Ciudades en riesgo: urbanismo y desastres en México",
+        zoom:"https://cutt.ly/Er3jCaHb",
+        photo:"jose.png",
+        profile:"#",
+        bio:"Maestrante en Urbanismo, UNAM.",
+        abstract:`Caso Chilpancingo, vulnerabilidad urbana y alternativas de reubicación sostenible.`,
+        keywords:["urbanismo","riesgo","desastres"],
+        cat:"urbanismo",
+        copy:`🏙️⚠️ Ciudades en riesgo: urbanismo y desastres en México
+Una charla para analizar cómo el crecimiento urbano, la planificación territorial y los fenómenos naturales interactúan en la configuración del riesgo en las ciudades mexicanas, y qué estrategias pueden ayudar a construir entornos más seguros y resilientes.
+📣 El Centro de Vinculación y Desarrollo Regional del IPN, Unidad Oaxaca, te invita a este espacio de reflexión sobre urbanismo, sostenibilidad y gestión del riesgo.
+📅 Miércoles 17 de diciembre de 2025
+⏰ 17:00 horas 
+🌐 Zoom & Facebook Live
+🔗 Regístrate en: https://cutt.ly/Er3jCaHb
+🎟 Evento gratuito
+📜 Constancia de participación emitida por el CVDR-IPN, Unidad Oaxaca
+✨ ¡Conéctate y reflexiona sobre cómo repensar nuestras ciudades frente a los desafíos ambientales y sociales del siglo XXI!`
+      }
+    ];
+
+    /* ======= Utilidades ======= */
+    const monthOf = (iso) => iso.split('-')[1];
+    const fmtDateLong = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('es-MX',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    function atLocalTimeISO(dateISO, hour=17, minute=0){ const d = new Date(dateISO+'T00:00:00'); d.setHours(hour, minute, 0, 0); return d; }
+    const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    function highlightText(text, keywords=[]){
+      if(!keywords?.length) return text;
+      const sorted = [...new Set(keywords.filter(Boolean))].sort((a,b)=>b.length-a.length);
+      const pattern = new RegExp(`\\b(${sorted.map(escapeRegExp).join("|")})\\b`,"gi");
+      return text.replace(pattern, (m)=>`<mark class="hl">${m}</mark>`);
+    }
+    const isPast = (iso) => atLocalTimeISO(iso, HORA_LOCAL.hour, HORA_LOCAL.minute) < now;
+    const isToday = (iso) => {
+      const d = atLocalTimeISO(iso, HORA_LOCAL.hour, HORA_LOCAL.minute);
+      const sameDay = d.toDateString() === now.toDateString();
+      return sameDay && d >= now;
+    };
+
+    /* ======= ICS ======= */
+    function createICS(events){
+      const NL = "\r\n";
+      const header = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CVDR-IPN//Conferencias 2025//ES','CALSCALE:GREGORIAN'].join(NL);
+      const footer = 'END:VCALENDAR';
+      const blocks = events.map((ev,i)=>{
+        const start = atLocalTimeISO(ev.date, HORA_LOCAL.hour, HORA_LOCAL.minute);
+        const end = new Date(start.getTime()+2*60*60*1000);
+        const fmt = (d)=> d.getFullYear().toString().padStart(4,'0') + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + 'T' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + String(d.getSeconds()).padStart(2,'0');
+        const dtstart = fmt(start), dtend = fmt(end);
+        const uid = `cvdr-${i}-${dtstart}@ipn.mx`;
+        const desc = `${(ev.abstract||'').replace(/\n/g,' ')}${NL}${NL}Registro en Zoom: ${ev.zoom||''}`;
+        return ['BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${fmt(new Date())}Z`,`DTSTART;TZID=America/Mexico_City:${dtstart}`,`DTEND;TZID=America/Mexico_City:${dtend}`,`SUMMARY:${ev.talk} — ${ev.speaker}`,'LOCATION:CVDR-IPN Oaxaca',`DESCRIPTION:${desc}`,'END:VEVENT'].join(NL);
+      });
+      return [header, ...blocks, footer].join(NL);
+    }
+    function download(filename, content, mime='text/calendar'){
+      const blob = new Blob([content], {type:mime});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    /* ======= Render ======= */
+    const grid = document.getElementById('grid');
+
+    function estadoBadge(iso){
+      if(isPast(iso)) return `<span class="badge badge-estado badge-past"><i class="bi bi-check2-circle"></i> Finalizado</span>`;
+      if(isToday(iso)) return `<span class="badge badge-estado badge-today"><i class="bi bi-calendar-day"></i> Hoy</span>`;
+      return `<span class="badge badge-estado badge-upcoming"><i class="bi bi-hourglass-split"></i> Próximo</span>`;
+    }
+
+    function card(ev, idx){
+      const past = isPast(ev.date);
+      const today = isToday(ev.date);
+      const estado = past ? 'event-past' : (today ? 'event-today' : '');
+      const disabled = past ? 'disabled aria-disabled="true" tabindex="-1"' : '';
+      const zoomTitle = past ? 'title="Sesión finalizada"' : 'title="Registrarme en Zoom"';
+      return `
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="card event-card h-100 ${estado}" data-cat="${ev.cat||''}">
+            <div class="card-body d-flex gap-3">
+              <img class="avatar" src="${ev.photo}" alt="${ev.speaker}">
+              <div class="w-100">
+                <div class="d-flex gap-2 mb-2 flex-wrap align-items-center">
+                  <span class="badge badge-date">${fmtDateLong(ev.date)} · 17:00</span>
+                  ${estadoBadge(ev.date)}
+                </div>
+                <h5 class="card-title mb-1">${ev.talk}</h5>
+                <div class="text-muted small mb-2"><i class="bi bi-person"></i> ${ev.speaker}</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-sm btn-outline-secondary" data-idx="${idx}" data-action="detalle"><i class="bi bi-journal-text"></i> Detalle</button>
+                  <button class="btn btn-sm btn-outline-primary" data-idx="${idx}" data-action="ics" ${past ? 'disabled' : ''}><i class="bi bi-calendar-plus"></i> .ics</button>
+                  <a class="btn btn-sm btn-warning ${past?'disabled':''}" ${zoomTitle} ${disabled} target="_blank" rel="noopener" href="${ev.zoom}"><i class="bi bi-camera-video"></i> Zoom</a>
+                </div>
+                <!-- Copys visibles inline (plegable) -->
+                ${ev.copy && ev.copy.trim().length ? `
+                  <details class="mt-3">
+                    <summary class="text-muted small"><i class="bi bi-chat-left-text"></i> Ver copy para redes</summary>
+                    <pre class="form-control bg-light mt-2" style="white-space:pre-wrap; font-family: inherit;">${ev.copy}</pre>
+                  </details>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function render(list){
+      grid.innerHTML = list.map((ev, idx)=>card(ev, idx)).join('');
+      revealOnScroll();
+      decorateTitlesWithSearch();
+    }
+
+    /* ======= Búsqueda/orden ======= */
+    const $search = document.getElementById('search');
+    const $month  = document.getElementById('month');
+    const $sort   = document.getElementById('sort');
+    const debounce = (fn,ms=250)=>{ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms) } };
+
+    function apply(){
+      const q = ($search?.value||'').toLowerCase();
+      const m = $month?.value||'';
+      let out = PROGRAMA.filter(ev =>
+        (!m || monthOf(ev.date)===m) &&
+        (!q || ev.speaker.toLowerCase().includes(q) || ev.talk.toLowerCase().includes(q) || (ev.abstract||'').toLowerCase().includes(q))
+      );
+      if($sort?.value==='asc') out.sort((a,b)=> a.date.localeCompare(b.date));
+      else if($sort?.value==='desc') out.sort((a,b)=> b.date.localeCompare(a.date));
+      else if($sort?.value==='name') out.sort((a,b)=> a.speaker.localeCompare(b.speaker));
+      render(out);
+      labelNext(out);
+    }
+
+    $search.addEventListener('input', debounce(apply, 180));
+    $month.addEventListener('change', apply);
+    $sort.addEventListener('change', apply);
+
+    /* ======= Interacciones (modales/ics) ======= */
+    grid.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-action]'); if(!btn) return;
+      const idx = +btn.getAttribute('data-idx'); const ev = PROGRAMA[idx];
+
+      if(btn.dataset.action==='detalle'){
+        document.getElementById('modalTitle').textContent = ev.speaker;
+        document.getElementById('modalTalk').textContent = ev.talk;
+        document.getElementById('modalDate').textContent = fmtDateLong(ev.date)+ ' · 17:00';
+        document.getElementById('modalPhoto').src = ev.photo;
+        document.getElementById('modalProfile').href = ev.profile || '#';
+        document.getElementById('modalSpeaker').textContent = ev.speaker;
+        document.getElementById('modalBio').textContent = ev.bio || '';
+        document.getElementById('modalAbstract').innerHTML = highlightText(ev.abstract, ev.keywords);
+        document.getElementById('modalEstado').outerHTML = estadoBadge(ev.date);
+        // Copys visibles en el modal
+        document.getElementById('modalCopy').textContent = ev.copy && ev.copy.trim().length ? ev.copy : '—';
+
+        const icsOne = createICS([ev]);
+        const link = document.getElementById('modalAddToCalendar');
+        link.onclick = (evt)=>{ evt.preventDefault(); if(isPast(ev.date)) { toast('La sesión ya finalizó'); return; } download(`${ev.date}-${ev.speaker.replace(/\s+/g,'_')}.ics`, icsOne); toast('Evento agregado a tu calendario'); };
+        const btnZoom = document.getElementById('modalZoom');
+        btnZoom.href = ev.zoom;
+        if(isPast(ev.date)){ btnZoom.classList.add('disabled'); btnZoom.setAttribute('aria-disabled','true'); btnZoom.removeAttribute('target'); }
+        else { btnZoom.classList.remove('disabled'); btnZoom.setAttribute('target','_blank'); btnZoom.setAttribute('rel','noopener'); }
+
+        // Actualiza menú de compartir para este evento específico (usa el copy si existe)
+        buildShareUI(ev);
+
+        new bootstrap.Modal('#modalDetalle').show();
+      }
+
+      if(btn.dataset.action==='ics'){
+        const evDate = atLocalTimeISO(ev.date, HORA_LOCAL.hour, HORA_LOCAL.minute);
+        if(evDate < now){ toast('La sesión ya finalizó'); return; }
+        download(`${ev.date}-${ev.speaker.replace(/\s+/g,'_')}.ics`, createICS([ev]));
+        toast('Evento agregado a tu calendario');
+      }
+    });
+
+    /* ======= Próxima + contador ======= */
+    function upcoming(list){
+      const u = list
+        .map(e => ({ev:e, dt: atLocalTimeISO(e.date, HORA_LOCAL.hour, HORA_LOCAL.minute)}))
+        .filter(x => x.dt >= now)
+        .sort((a,b)=> a.dt - b.dt);
+      return (u[0]?.ev) || list[list.length-1];
+    }
+    function tickCountdown(targetDateISO){
+      const start = atLocalTimeISO(targetDateISO, HORA_LOCAL.hour, HORA_LOCAL.minute).getTime();
+      const el = document.getElementById('contador');
+      function loop(){
+        const t = start - Date.now();
+        if(t<=0){ el.textContent = '¡Es hoy!'; return; }
+        const d = Math.floor(t/86400000); const h = Math.floor((t%86400000)/3600000);
+        const m = Math.floor((t%3600000)/60000); const s = Math.floor((t%60000)/1000);
+        el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+        requestAnimationFrame(()=>setTimeout(loop, 250));
+      }
+      loop();
+    }
+    function labelNext(list){
+      const ev = upcoming(list);
+      document.getElementById('proxInfo').textContent = `${fmtDateLong(ev.date)} · 17:00 (CDMX)`;
+      document.getElementById('labelProxima').textContent = `${fmtDateLong(ev.date)} · ${ev.speaker}`;
+      document.getElementById('ctaFloatIcs').onclick = (e)=>{ e.preventDefault(); download(`${ev.date}-${ev.speaker.replace(/\s+/g,'_')}.ics`, createICS([ev])); toast('Calendario descargado'); };
+      document.getElementById('btnZoomTop').href = ev.zoom;
+      document.getElementById('btnZoomSide').href = ev.zoom;
+      document.getElementById('ctaFloatZoom').href = ev.zoom;
+      tickCountdown(ev.date);
+      // Menú de compartir por defecto (próximo evento)
+      buildShareUI(ev);
+    }
+
+    /* ======= Calendario global ======= */
+    document.getElementById('btnDescargarICS').addEventListener('click', (e)=>{ e.preventDefault(); download('CVDR-IPN-Conferencias-2025.ics', createICS(PROGRAMA)); toast('Calendario descargado'); });
+
+    /* ======= Barra flotante ======= */
+    const barFloat = document.getElementById('barFloat');
+    let lastY = 0;
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY;
+      if(y>300 && y>lastY){ barFloat.classList.add('show'); }
+      if(y<200){ barFloat.classList.remove('show'); }
+      lastY = y;
+    }, {passive:true});
+
+    /* ======= Aparición tarjetas ======= */
+    function revealOnScroll(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+        })
+      }, {threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    }
+
+    /* ======= Compartir ======= */
+    const shareButtonsWrap = document.getElementById('shareButtons');
+    const shareMenu = document.getElementById('shareMenu');
+    const shareModal = new bootstrap.Modal('#modalShare');
+    const btnCompartir = document.getElementById('btnCompartir');
+    const inputShareLink = document.getElementById('shareLink');
+    const btnCopy = document.getElementById('btnCopy');
+
+    function buildSharePayload(ev){
+      const url = location.href;
+      // Usa el copy del evento si existe; si no, usa un texto genérico con Zoom.
+      const baseText = (ev?.copy && ev.copy.trim().length)
+        ? ev.copy
+        : `Ciclo de Conferencias CVDR-IPN Oaxaca · Próxima: ${ev.talk} (${fmtDateLong(ev.date)} · 17:00 CDMX). Registro: ${ev.zoom}`;
+      const title = 'Ciclo de Conferencias · CVDR-IPN Oaxaca · 2025';
+      return {url, text: baseText, title};
+    }
+
+    function buildShareUI(ev){
+      const {url, text, title} = buildSharePayload(ev);
+      const enc = encodeURIComponent;
+      const links = [
+        {label:'WhatsApp', icon:'bi-whatsapp', href:`https://wa.me/?text=${enc(text + '\\n\\n' + url)}`},
+        {label:'Telegram', icon:'bi-telegram', href:`https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`},
+        {label:'Facebook', icon:'bi-facebook', href:`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`},
+        {label:'X (Twitter)', icon:'bi-twitter-x', href:`https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}`},
+        {label:'LinkedIn', icon:'bi-linkedin', href:`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`},
+        {label:'Email', icon:'bi-envelope', href:`mailto:?subject=${enc(title)}&body=${enc(text + '\\n\\n' + url)}`}
+      ];
+      shareButtonsWrap.innerHTML = links.map(l => `
+        <a class="btn btn-outline-secondary d-flex align-items-center gap-2" target="_blank" rel="noopener" href="${l.href}">
+          <i class="bi ${l.icon}"></i> Compartir por ${l.label}
+        </a>
+      `).join('');
+      shareMenu.innerHTML = links.map(l => `<li><a class="dropdown-item d-flex align-items-center gap-2" target="_blank" rel="noopener" href="${l.href}"><i class="bi ${l.icon}"></i> ${l.label}</a></li>`).join('') +
+        `<li><hr class="dropdown-divider"></li><li><a class="dropdown-item" id="copyQuick" href="#"><i class="bi bi-clipboard"></i> Copiar enlace</a></li>`;
+      inputShareLink.value = url;
+
+      const copyQuick = document.getElementById('copyQuick');
+      if(copyQuick){
+        copyQuick.onclick = async (e)=>{ e.preventDefault(); await navigator.clipboard.writeText(url); toast('Enlace copiado'); };
+      }
+
+      btnCompartir.onclick = async ()=>{
+        if(navigator.share){
+          try{ await navigator.share({title, text, url}); toast('Gracias por compartir'); return; }catch(_e){}
+        }
+        shareModal.show();
+      };
+    }
+
+    btnCopy.addEventListener('click', async ()=>{
+      await navigator.clipboard.writeText(document.getElementById('shareLink').value);
+      toast('Enlace copiado al portapapeles');
+    });
+
+    /* ======= Tema ======= */
+    const btnTheme = document.getElementById('toggleTheme');
+    function setTheme(mode){
+      document.documentElement.setAttribute('data-theme', mode);
+      localStorage.setItem('theme-cvdr', mode);
+      btnTheme.innerHTML = mode==='dark'
+        ? '<i class="bi bi-brightness-high"></i> <span class="d-none d-sm-inline">Tema</span>'
+        : '<i class="bi bi-moon-stars"></i> <span class="d-none d-sm-inline">Tema</span>';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', mode==='dark' ? '#0b0b10' : '#5e0026');
+    }
+    setTheme(localStorage.getItem('theme-cvdr') || 'light');
+    btnTheme.addEventListener('click', ()=> setTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'));
+
+    /* ======= Búsqueda: resaltar ======= */
+    function decorateTitlesWithSearch(){
+      const q = ($search?.value||'').trim();
+      if(!q) return;
+      const rx = new RegExp(`(${escapeRegExp(q)})`,'ig');
+      grid.querySelectorAll('.card-title').forEach(h=>{
+        h.innerHTML = h.textContent.replace(rx, '<mark class="hl">$1</mark>');
+      });
+    }
+
+    /* ======= Toast ======= */
+    const toastEl = document.getElementById('toastInfo');
+    const toastMsg = document.getElementById('toastMsg');
+    function toast(msg){ toastMsg.innerHTML = `<i class="bi bi-info-circle"></i> ${msg}`; new bootstrap.Toast(toastEl).show(); }
+
+    /* ======= Init ======= */
+    function labelNext(list){
+      const upcoming = list
+        .map(e => ({ev:e, dt: atLocalTimeISO(e.date, HORA_LOCAL.hour, HORA_LOCAL.minute)}))
+        .filter(x => x.dt >= now)
+        .sort((a,b)=> a.dt - b.dt)[0]?.ev || list[list.length-1];
+
+      document.getElementById('proxInfo').textContent = `${fmtDateLong(upcoming.date)} · 17:00 (CDMX)`;
+      document.getElementById('labelProxima').textContent = `${fmtDateLong(upcoming.date)} · ${upcoming.speaker}`;
+      document.getElementById('ctaFloatIcs').onclick = (e)=>{ e.preventDefault(); download(`${upcoming.date}-${upcoming.speaker.replace(/\s+/g,'_')}.ics`, createICS([upcoming])); toast('Calendario descargado'); };
+      document.getElementById('btnZoomTop').href = upcoming.zoom;
+      document.getElementById('btnZoomSide').href = upcoming.zoom;
+      document.getElementById('ctaFloatZoom').href = upcoming.zoom;
+
+      const start = atLocalTimeISO(upcoming.date, HORA_LOCAL.hour, HORA_LOCAL.minute).getTime();
+      const el = document.getElementById('contador');
+      (function loop(){
+        const t = start - Date.now();
+        if(t<=0){ el.textContent = '¡Es hoy!'; return; }
+        const d = Math.floor(t/86400000), h = Math.floor((t%86400000)/3600000);
+        const m = Math.floor((t%3600000)/60000), s = Math.floor((t%60000)/1000);
+        el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+        requestAnimationFrame(()=>setTimeout(loop, 250));
+      })();
+
+      buildShareUI(upcoming);
+    }
+
+    function init(){
+      apply(); // render y próxima
+      if(window.scrollY>300){ document.getElementById('barFloat').classList.add('show'); }
+    }
+    init();
+  });
+  </script>
+</body>
+</html>
